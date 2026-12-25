@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/files", Label: "Files", Icon: "folder", Min: "viewer"}, {Href: "/app/sites", Label: "Sites", Icon: "globe", Min: "viewer"}, {Href: "/app/tables", Label: "Tables", Icon: "list", Min: "viewer"}, {Href: "/app/jobs", Label: "Jobs", Icon: "clock", Min: "editor"}, {Href: "/app/ask", Label: "Ask", Icon: "chat", Min: "editor"}, {Href: "/app/snippets", Label: "Templates", Icon: "file", Min: "viewer"}, {Href: "/app/addresses", Label: "Addresses", Icon: "plug", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"runs": "job runs", "asks": "model messages"},
+	Metrics: map[string]string{"runs": "job runs", "asks": "model messages"},
+	Post: platform.Post{Title: "A folder can be enough", Summary: "Not every idea needs a big system.",
+		Body: "A club needs a page with dates, a form for registrations and a list of who has paid. That is one page, one form and one table.\n\nBegin with the table, because it shows what you really want to know. Each column becomes a question in the form. If you cannot say what you will do with an answer, do not ask for it.\n\nIn Larder the page lives in a folder and the answers land in a table. Copy the folder and you have next year's version."},
 	About:     []string{"Most people do not need a server. They need a place where a folder can become a page, a page can ask a question, and the answers land in a table.", "Larder is that place. It is one program with one data folder that you can copy, move and switch off."},
 	DocsIntro: "Read and write team files, and add rows to team tables, from your own programs.",
 }
