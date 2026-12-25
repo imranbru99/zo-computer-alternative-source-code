@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<form action="/app/files" class="tools"><div class="row"><input name="q" value="{{.Q}}" aria-label="Search files"><button class="btn">Search</button></div></form><div class="hits">{{range .Rows}}<a class="hit" href="/app/files/{{.id}}"><span class="f {{if .dir}}k-dir{{else}}k-{{.Kind}}{{end}}"><i></i><b>{{.Path}}</b></span>{{with .Bit}}<p>{{.}}</p>{{end}}</a>{{else}}<p class="note">Nothing found. Texts are searched in their first 200 KB.</p>{{end}}</div>
+{{template "append" .}}{{end}}

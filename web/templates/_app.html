@@ -1,0 +1,15 @@
+{{define "crumbs"}}<nav class="crumbs" aria-label="Folders">{{range $i,$c := .}}{{if $i}}<i>/</i>{{end}}<a href="{{$c.Href}}">{{$c.Name}}</a>{{end}}</nav>{{end}}
+{{define "input"}}{{$v := .V}}{{if eq .K.Kind "long"}}<textarea name="{{.K.Key}}" rows="4" maxlength="5000"{{if .K.Required}} required{{end}}>{{$v}}</textarea>{{else if eq .K.Kind "choice"}}<select name="{{.K.Key}}"{{if .K.Required}} required{{end}}><option value="">Please choose</option>{{range .K.Choices}}<option{{if eq . $v}} selected{{end}}>{{.}}</option>{{end}}</select>{{else if eq .K.Kind "yes"}}<select name="{{.K.Key}}"{{if .K.Required}} required{{end}}><option value="">Please choose</option><option value="yes"{{if eq $v "yes"}} selected{{end}}>Yes</option><option value="no"{{if eq $v "no"}} selected{{end}}>No</option></select>{{else}}<input name="{{.K.Key}}" value="{{$v}}" maxlength="500" type="{{if eq .K.Kind "number"}}text{{else if eq .K.Kind "date"}}date{{else if eq .K.Kind "email"}}email{{else}}text{{end}}"{{if eq .K.Kind "number"}} inputmode="decimal"{{end}}{{if .K.Required}} required{{end}}>{{end}}{{end}}
+{{define "state"}}{{if eq . "live"}}<span class="tag t-active">Published</span>{{else if eq . "paused"}}<span class="tag t-paused">Paused</span>{{else if eq . "blocked"}}<span class="tag t-failed">Taken down</span>{{else}}<span class="tag">Draft</span>{{end}}{{end}}
+{{define "access"}}{{if eq . "public"}}Everybody{{else if eq . "link"}}People with the address{{else}}Your workspace{{end}}{{end}}
+{{define "bare"}}{{template "head" .}}<body class="bare"><main>{{end}}
+{{define "bareend"}}</main></body></html>{{end}}
+{{define "extradocs"}}<h2>Team files</h2><p>Keys open the <b>Team</b> shelf only. Private files cannot be reached with a key. A request can carry 5 MB.</p><pre>curl {{.Base}}/api/v1/files?path=Minutes -H "Authorization: Bearer $API_KEY"
+
+curl {{.Base}}/api/v1/files/content?path=Rules.md -H "Authorization: Bearer $API_KEY"
+
+curl -X PUT "{{.Base}}/api/v1/files/content?path=Reports/today.txt" \
+  -H "Authorization: Bearer $API_KEY" --data-binary @today.txt</pre><p>Add <code>&amp;version=3</code> to <code>PUT</code> and the file is saved only when version 3 is still the newest one. Use <code>version=0</code> for a file that must not exist yet. Otherwise the answer is 409. <code>DELETE /api/v1/files?path=</code> moves a file to the trash.</p><h2>Team tables</h2><pre>curl {{.Base}}/api/v1/tables -H "Authorization: Bearer $API_KEY"
+
+curl -X POST "{{.Base}}/api/v1/tables/Seed%20swap" -H "Authorization: Bearer $API_KEY" \
+  -d '{"Seed": "Kale", "From": "Olivia", "Packets": 3}'</pre><p><code>GET /api/v1/tables/{name}</code> returns the newest 200 rows. Send <code>?before=</code> with the smallest <code>id</code> to continue.</p>{{end}}

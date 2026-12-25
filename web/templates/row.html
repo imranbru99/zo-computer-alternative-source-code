@@ -1,0 +1,2 @@
+{{define "page"}}{{template "apptop" .}}<form method="post" action="/app/tables/{{.X.id}}/rows" class="form card wide"><input type="hidden" name="row" value="{{.L.ID}}"><input type="hidden" name="rev" value="{{.L.Rev}}">{{$l := .L}}{{range .Cols}}<label>{{.Name}}{{if .Required}} <em>required</em>{{end}}{{template "input" (dict "K" . "V" ($l.In .))}}</label>{{end}}<div class="row"><button class="btn">Save</button><a class="btn ghost" href="/app/tables/{{.X.id}}">Cancel</a></div></form>
+{{template "append" .}}{{end}}
