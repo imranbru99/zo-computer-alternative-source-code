@@ -259,7 +259,7 @@ func preview(text string, tab bool) [][]string {
 }
 
 func csvCell(v string) string {
-	if v != "" && strings.ContainsRune("=+-@\t\r", rune(v[0])) {
+	if formulaStart(v) {
 		if _, err := strconv.ParseFloat(v, 64); err != nil {
 			return "'" + v
 		}
@@ -809,4 +809,10 @@ func (t tx) addLines(sheet int64, ks []col, ls [][]string) error {
 		}
 	}
 	return nil
+}
+
+// formulaStart tells whether a spreadsheet could run the text as a formula, also after blanks or with full-width signs.
+func formulaStart(s string) bool {
+	t := strings.TrimLeft(s, " \t\r\n\u00a0\ufeff\u3000")
+	return t != "" && strings.ContainsRune("=+-@＝＋－＠", []rune(t)[0]) || s != "" && strings.ContainsRune("\t\r", rune(s[0]))
 }
